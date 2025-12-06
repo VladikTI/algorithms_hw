@@ -1,0 +1,147 @@
+import numpy as np
+
+print("=" * 60)
+print("=" * 60)
+
+# 1. Создать вектор (одномерный массив) размера 10, заполненый нулями
+print("\n1. Вектор размера 10, заполненный нулями:")
+vector_zeros = np.zeros(10)
+print(vector_zeros)
+
+# 2. Создать вектор размер 10, заполненный единицами
+print("\n2. Вектор размера 10, заполненный единицами:")
+vector_ones = np.ones(10)
+print(vector_ones)
+
+# 3. Создать вектор размера 10, заполненный числом 2.5
+print("\n3. Вектор размера 10, заполненный числом 2.5:")
+vector_twos = np.full(10, 2.5)
+print(vector_twos)
+
+# 4. Создать вектор заполненный нулями, но пятый элемент равен 1
+print("\n4. Вектор заполненный нулями, но пятый элемент равен 1:")
+vector_fifth = np.zeros(10)
+vector_fifth[4] = 1  # индекс 4 соответствует пятому элементу
+print(vector_fifth)
+
+# 5. Создать вектор со значениями от 10 до 49
+print("\n5. Вектор со значениями от 10 до 49:")
+vector_range = np.arange(10, 50)
+print(vector_range)
+
+# 6. Развернуть вектор (первый становится последним)
+print("\n6. Развернуть вектор:")
+vector_original = np.arange(10)
+print("Оригинальный вектор:", vector_original)
+vector_reversed = vector_original[::-1]
+print("Развернутый вектор:", vector_reversed)
+
+# 7. Создать матрицу (двумерный массив) 3x3 со значениями от 0 до 8
+print("\n7. Матрица 3x3 со значениями от 0 до 8:")
+matrix_3x3 = np.arange(9).reshape(3, 3)
+print(matrix_3x3)
+
+# 8. Найти индексы ненулевых элементов в [1,2,0,0,4,0]
+print("\n8. Индексы ненулевых элементов в [1,2,0,0,4,0]:")
+arr = np.array([1, 2, 0, 0, 4, 0])
+nonzero_indices = np.nonzero(arr)
+print("Индексы ненулевых элементов:", nonzero_indices)
+print("Значения:", arr[nonzero_indices])
+
+# 9. Создать массив 3x3x3 со случайными значениями
+print("\n9. Массив 3x3x3 со случайными значениями:")
+random_3d = np.random.random((3, 3, 3))
+print(random_3d)
+
+# 10. Создать массив 10x10 со случайными значениями, найти минимум и максимум
+print("\n10. Массив 10x10 со случайными значениями, минимум и максимум:")
+random_10x10 = np.random.random((10, 10))
+print("Минимум:", np.min(random_10x10))
+print("Максимум:", np.max(random_10x10))
+
+# 11. Создать матрицу с 0 внутри и 1 на границах
+print("\n11. Матрица с 0 внутри и 1 на границах:")
+size = 5
+matrix_border = np.ones((size, size))
+matrix_border[1:-1, 1:-1] = 0
+print(matrix_border)
+
+# 12. Создать матрицу 8x8 и заполнить ее в шахматном порядке
+print("\n12. Матрица 8x8 в шахматном порядке:")
+chessboard = np.zeros((8, 8), dtype=int)
+chessboard[1::2, ::2] = 1
+chessboard[::2, 1::2] = 1
+print(chessboard)
+
+# 13. Перемножить матрицы 5x3 и 3x2
+print("\n13. Перемножить матрицы 5x3 и 3x2:")
+matrix_a = np.random.randint(1, 10, (5, 3))
+matrix_b = np.random.randint(1, 10, (3, 2))
+result_matrix = np.dot(matrix_a, matrix_b)
+print("Матрица A (5x3):")
+print(matrix_a)
+print("Матрица B (3x2):")
+print(matrix_b)
+print("Результат A × B (5x2):")
+print(result_matrix)
+
+# 14. Создать случайную матрицу 5x7 целых чисел от 1 до 100 и удалить [3,5] колонки
+print("\n14. Матрица 5x7, удалить колонки [3,5]:")
+matrix_5x7 = np.random.randint(1, 101, (5, 7))
+print("Исходная матрица:")
+print(matrix_5x7)
+# Удаляем колонки с индексами 3 и 5
+reduced_matrix = np.delete(matrix_5x7, [3, 5], axis=1)
+print("После удаления колонок [3,5]:")
+print(reduced_matrix)
+
+# 15. Есть генератор, сделать с его помощью массив
+print("\n15. Массив из генератора:")
+def generate():
+    for x in range(10):
+        yield x
+
+# Создаем массив из генератора
+generator_array = np.fromiter(generate(), dtype=int)
+print("Массив из генератора:", generator_array)
+
+print("\n" + "=" * 60)
+print("ДОПОЛНИТЕЛЬНЫЕ ЗАДАНИЯ")
+print("=" * 60)
+
+# 16. Создать двумерный список и преобразовать его в NumPy массив (с типом int32)
+print("\n16. Преобразование списка в NumPy массив (int32):")
+python_list = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+numpy_array = np.array(python_list, dtype='int32')
+print("Python список:", python_list)
+print("NumPy массив (dtype=int32):")
+print(numpy_array)
+print("Тип данных:", numpy_array.dtype)
+
+# 17. Проверить, одинаковы ли 2 NumPy массива
+print("\n17. Сравнение двух массивов:")
+array1 = np.array([1, 2, 3, 4, 5])
+array2 = np.array([1, 2, 3, 4, 5])
+array3 = np.array([1, 2, 3, 4, 6])
+print("Массив 1:", array1)
+print("Массив 2:", array2)
+print("Массив 3:", array3)
+print("array1 == array2:", np.array_equal(array1, array2))
+print("array1 == array3:", np.array_equal(array1, array3))
+
+# 18. Сделать массив неизменяемым
+print("\n18. Неизменяемый массив:")
+mutable_array = np.array([1, 2, 3, 4, 5])
+immutable_array = np.array([1, 2, 3, 4, 5])
+immutable_array.flags.writeable = False
+print("Изменяемый массив:", mutable_array)
+print("Неизменяемый массив:", immutable_array)
+print("Попытка изменить неизменяемый массив:")
+try:
+    immutable_array[0] = 10
+    print("Изменение прошло успешно")
+except ValueError as e:
+    print("Ошибка:", str(e))
+
+print("\n" + "=" * 60)
+print("=" * 60)

@@ -1,0 +1,14 @@
+{
+    "name": "Artyom",
+    "subname": "Biryukov",
+    "age": 23,
+    "isStudent": "true",
+    "adress": [
+        "Moscow",
+        "stPeterburg"
+    ],
+    "Job": {
+        "location": "moscow",
+        "profile": "programmist"
+    }
+}
